@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow Canvas — friday-reports</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#5c5c5c; --line:#d9d9d9; --accent:#7a1f2b; --bg:#ffffff; --panel:#f7f5f2;
+          --box:#ffffff; --boxline:#b9b4ad; --flag:#8a6d1f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e6e3; --muted:#a8a49e; --line:#3a3a3a; --accent:#d98995; --bg:#161514; --panel:#211f1e;
+            --box:#262322; --boxline:#55504b; --flag:#cfae55; }
+  }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg);
+         max-width: 50rem; margin:0 auto; padding:2.5rem 1.25rem 3rem; line-height:1.5; }
+  h1 { font-size:1.6rem; margin:0 0 .2rem; }
+  .meta { color:var(--muted); font-size:.95rem; margin-bottom:1.6rem; }
+  h2 { font-size:.95rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:1.8rem 0 .6rem; }
+  .lane { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem; margin-bottom:1.1rem; overflow-x:auto; }
+  .flow { display:flex; align-items:stretch; gap:.5rem; min-width:38rem; }
+  .step { background:var(--box); border:1px solid var(--boxline); border-radius:8px; padding:.55rem .7rem;
+          flex:1 1 0; font-size:.85rem; }
+  .step b { display:block; font-size:.85rem; margin-bottom:.15rem; }
+  .step span { color:var(--muted); font-size:.78rem; }
+  .arrow { align-self:center; color:var(--muted); flex:0 0 auto; }
+  .time { margin-top:.6rem; font-size:.85rem; color:var(--muted); }
+  .time b { color:var(--ink); }
+  .human { border-left:3px solid var(--accent); }
+  .auto  { border-left:3px solid var(--boxline); }
+  .guard { border-left:3px solid var(--flag); background:var(--panel); border-radius:8px; padding:.7rem 1rem;
+           font-size:.9rem; margin-top:.4rem; }
+  ul { margin:.3rem 0 .4rem 1.2rem; padding:0; }
+  code { font-family:ui-monospace, Menlo, monospace; font-size:.9em; }
+</style>
+</head>
+<body>
+
+<h1>friday-reports — Workflow &amp; Systems Canvas</h1>
+<p class="meta">Tier: Grocery Run · Owner: Joe M · Current vs proposed Friday-report flow. Red edge = human step, grey edge = automated step.</p>
+
+<h2>Current state — ~1.5 hrs every Friday, all human</h2>
+<div class="lane">
+  <div class="flow">
+    <div class="step human"><b>Pull sell-through</b><span>Shopify admin, SKU by SKU</span></div>
+    <div class="arrow">→</div>
+    <div class="step human"><b>Pull engagement</b><span>Instagram / newsletter analytics</span></div>
+    <div class="arrow">→</div>
+    <div class="step human"><b>Cross-reference</b><span>match SKUs to content, spreadsheet wrangling</span></div>
+    <div class="arrow">→</div>
+    <div class="step human"><b>Format report</b><span>rebuilt from scratch, format drifts</span></div>
+    <div class="arrow">→</div>
+    <div class="step human"><b>Send</b><span>to Marketing / Ecomm</span></div>
+  </div>
+  <p class="time"><b>~1.5 hrs/wk</b> · ~75 hrs/yr · error-prone manual reconciliation at the worst time of the week</p>
+</div>
+
+<h2>Proposed state — automated pipeline, ~15 min human review</h2>
+<div class="lane">
+  <div class="flow">
+    <div class="step auto"><b>Scheduled trigger</b><span>Claude routine, Friday 07:00</span></div>
+    <div class="arrow">→</div>
+    <div class="step auto"><b>Pull data (read-only)</b><span>Shopify sell-through · andrews-tools engagement</span></div>
+    <div class="arrow">→</div>
+    <div class="step auto"><b>Assemble template</b><span>WoW sell-through, movers, highlights, cross-flags</span></div>
+    <div class="arrow">→</div>
+    <div class="step auto"><b>Save draft</b><span>report dir only · figures link to source queries</span></div>
+    <div class="arrow">→</div>
+    <div class="step human"><b>Review &amp; send</b><span>Joe: ~15 min, then distributes</span></div>
+  </div>
+  <p class="time"><b>~15 min/wk</b> · ~62 hrs/yr saved ≈ $2,500/yr at $40/hr · consistent format, never late</p>
+</div>
+
+<h2>Systems touched</h2>
+<ul>
+  <li><b>Shopify</b> — sell-through / product data, read-only (via existing andrews-tools product endpoints).</li>
+  <li><b>andrews-tools MCP</b> — Instagram / newsletter performance data, read-only.</li>
+  <li><b>Claude Code routine</b> — Friday-morning scheduled run; repo <code>productionmanager1/production-management</code>.</li>
+  <li><b>Report directory</b> — the only place the pipeline writes.</li>
+</ul>
+
+<h2>Guardrails &amp; failure path</h2>
+<div class="guard">
+  <b>Draft-only:</b> the pipeline never sends or publishes; a human always reviews first.<br>
+  <b>Fail-fast:</b> any source pull that errors halts the run with a clear message — Joe falls back to the manual
+  process (which remains fully intact).<br>
+  <b>Validation:</b> weeks 1–4 run in parallel with the manual report; go fully automated only after 4/4 matching weeks.
+</div>
+
+</body>
+</html>

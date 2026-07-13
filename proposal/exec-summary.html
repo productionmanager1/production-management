@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exec Summary — friday-reports</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#5c5c5c; --line:#d9d9d9; --accent:#7a1f2b; --bg:#ffffff; --panel:#f7f5f2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e6e3; --muted:#a8a49e; --line:#3a3a3a; --accent:#d98995; --bg:#161514; --panel:#211f1e; }
+  }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg);
+         max-width: 44rem; margin:0 auto; padding:2.5rem 1.25rem 3rem; line-height:1.5; }
+  h1 { font-size:1.6rem; margin:0 0 .2rem; }
+  .meta { color:var(--muted); font-size:.95rem; margin-bottom:1.4rem; }
+  h2 { font-size:.95rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:1.6rem 0 .4rem; }
+  .kpis { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.1rem 0; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:.65rem 1rem; flex:1 1 9rem; }
+  .kpi b { display:block; font-size:1.15rem; }
+  .kpi span { color:var(--muted); font-size:.85rem; }
+  ul { margin:.3rem 0 .6rem 1.2rem; padding:0; }
+  .ask { border-left:3px solid var(--accent); background:var(--panel); padding:.7rem 1rem; margin-top:1.6rem; }
+  code { font-family:ui-monospace, Menlo, monospace; font-size:.9em; }
+</style>
+</head>
+<body>
+
+<h1>friday-reports — Executive Summary</h1>
+<p class="meta">Tier: <b>Grocery Run</b> · Type: Workflow automation (Digital) · Owner: Joe M (Production / Content) · July 2026</p>
+
+<h2>The problem</h2>
+<p>The weekly Friday report (SKU sell-through + content engagement for Marketing/Ecomm) is compiled by hand every week:
+1–2 hours of pulling, cross-referencing, and reformatting the same data sources, with format drift and occasional
+number errors.</p>
+
+<h2>The proposal</h2>
+<p>A scheduled Claude routine pulls the data (Shopify sell-through, engagement via the existing andrews-tools server,
+read-only), assembles it into a fixed report template with week-over-week comparisons and cross-flags, and leaves a
+<b>draft</b> for review — it never sends anything itself. Human touch drops from 1–2 hours to ~15 minutes of review.</p>
+
+<h2>The numbers (CAD, $40/hr)</h2>
+<div class="kpis">
+  <div class="kpi"><b>~$800</b><span>one-time · ~2.5 days · ~$0 cash</span></div>
+  <div class="kpi"><b>~$2,500/yr</b><span>return · ~62 hrs/yr saved</span></div>
+  <div class="kpi"><b>~4 months</b><span>payback</span></div>
+  <div class="kpi"><b>~$6,580</b><span>3-yr net</span></div>
+</div>
+
+<h2>Guardrails</h2>
+<ul>
+  <li>Draft-only output — a human always reviews before anything is distributed.</li>
+  <li>Read-only API access; every figure traceable to its source query.</li>
+  <li>First 4 weeks run in parallel with the manual report; automation is trusted only after 4/4 matching weeks. Manual process stays as fallback.</li>
+</ul>
+
+<div class="ask"><b>The ask:</b> approve ~2.5 days of build time (~$800 at the standard $40/hr basis, no cash spend).
+No vendors, no IT dependency — built with tooling Andrews already has.</div>
+
+<p class="meta" style="margin-top:1.4rem">Full detail: <code>proposal/business-case.html</code> (sections A–G) ·
+diagram: <code>proposal/workflow-systems-architecture.html</code> · repo <code>productionmanager1/production-management</code></p>
+
+</body>
+</html>

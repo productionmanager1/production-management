@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Case — friday-reports</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#5c5c5c; --line:#d9d9d9; --accent:#7a1f2b; --bg:#ffffff; --panel:#f7f5f2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e6e3; --muted:#a8a49e; --line:#3a3a3a; --accent:#d98995; --bg:#161514; --panel:#211f1e; }
+  }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg);
+         max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; line-height:1.55; }
+  h1 { font-size:1.7rem; margin:0 0 .25rem; }
+  h2 { font-size:1.05rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent);
+       border-bottom:1px solid var(--line); padding-bottom:.3rem; margin-top:2.2rem; }
+  .meta { color:var(--muted); font-size:.95rem; margin-bottom:1.5rem; }
+  .kpis { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.25rem 0; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:.7rem 1rem; flex:1 1 10rem; }
+  .kpi b { display:block; font-size:1.15rem; }
+  .kpi span { color:var(--muted); font-size:.85rem; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; border-bottom:1px solid var(--line); padding:.45rem .6rem; vertical-align:top; }
+  th { color:var(--muted); font-weight:normal; font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+  .note { color:var(--muted); font-size:.9rem; }
+  code { font-family:ui-monospace, Menlo, monospace; font-size:.9em; background:var(--panel); padding:.1em .35em; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<h1>Business Case — friday-reports</h1>
+<p class="meta">Tier: <b>Grocery Run</b> · Type: Workflow automation (Digital) · Owner: Joe M (Production / Content) ·
+Repo: <code>productionmanager1/production-management</code> · July 2026 · Basis: CAD, $40/hr (Andrews standard)</p>
+
+<div class="kpis">
+  <div class="kpi"><b>~$800</b><span>one-time (~2.5 days, ~$0 cash)</span></div>
+  <div class="kpi"><b>~$2,500/yr</b><span>return (~62 hrs/yr saved)</span></div>
+  <div class="kpi"><b>~4 months</b><span>payback</span></div>
+  <div class="kpi"><b>~$6,580</b><span>3-yr net</span></div>
+</div>
+
+<h2>A — Problem &amp; context</h2>
+<p>Every Friday the weekly performance report — SKU sell-through plus content engagement — is compiled by hand:
+pulling sell-through numbers from Shopify, engagement figures from Instagram/newsletter analytics, cross-referencing
+SKUs, and formatting the summary for Marketing/Ecomm. It takes 1–2 hours of repetitive copy-and-reconcile work at the
+worst time of the week, and the format drifts week to week because it is rebuilt from scratch each time. This sits in
+the Production/Content overlap cluster (Content/DAM) already logged in the AI Agents &amp; Workflow Directory
+(“Friday reports: compile SKU sell-through + engagement performance”).</p>
+
+<h2>B — Proposed solution</h2>
+<p>A scheduled, agent-assisted pipeline that assembles the Friday report automatically and leaves a <b>draft</b> for
+human review:</p>
+<ul>
+  <li><b>Pull:</b> a scheduled Claude routine runs Friday morning, pulling live sell-through/product data from Shopify
+      and content engagement data from the existing <code>andrews-tools</code> MCP server (read-only).</li>
+  <li><b>Assemble:</b> data is merged into a fixed report template — week-over-week SKU sell-through, top/bottom movers,
+      engagement highlights, and cross-flags (e.g. high-engagement SKUs with low stock, promoted SKUs with missing assets).</li>
+  <li><b>Draft:</b> the report is saved as a draft for Joe to review, adjust, and send. Nothing is distributed automatically.</li>
+</ul>
+
+<h2>C — Scope &amp; tier</h2>
+<p><b>Grocery Run.</b> Small, self-contained, self-built in ~2–3 days with tools already in place (Claude Code,
+andrews-tools MCP, Shopify data). No new vendors, no cash spend, no IT dependency. Out of scope for v1: automatic
+distribution, historical backfill beyond 90 days, and dashboards — the deliverable is the same Friday report,
+produced faster and more consistently.</p>
+
+<h2>D — Costs &amp; ROI (CAD, $40/hr)</h2>
+<table>
+  <tr><th>Item</th><th>Amount</th><th>Basis</th></tr>
+  <tr><td>One-time build</td><td>~$800 (~$0 cash)</td><td>~2.5 days ≈ 20 hrs × $40 — data pulls, template, scheduling, validation</td></tr>
+  <tr><td>Ongoing</td><td>~$40/yr</td><td>~1 hr/yr template/API upkeep</td></tr>
+  <tr><td>Current cost of task</td><td>~$3,000/yr</td><td>~1.5 hrs/wk × 50 wks = 75 hrs/yr</td></tr>
+  <tr><td>Cost after automation</td><td>~$500/yr</td><td>~15 min/wk review = 12.5 hrs/yr</td></tr>
+  <tr><td><b>Return</b></td><td><b>~$2,500/yr</b></td><td>~62 hrs/yr saved</td></tr>
+  <tr><td><b>Payback</b></td><td><b>~4 months</b></td><td>$800 ÷ $2,500/yr</td></tr>
+  <tr><td><b>3-yr net</b></td><td><b>~$6,580</b></td><td>(3 × $2,500) − $800 − (3 × $40)</td></tr>
+</table>
+<p class="note">Conservative: counts only compilation time saved. Consistency gains (fixed format, fewer number errors,
+report never late) and reusable data-pull primitives for other reports are upside, not counted.</p>
+
+<h2>E — Guardrails &amp; risks</h2>
+<ul>
+  <li><b>Draft-only:</b> the pipeline never sends or publishes — output is always a draft a human reviews (mirrors the
+      C-D2 guardrail on outlook-mcp).</li>
+  <li><b>Read-only data access:</b> API scopes limited to reads; the pipeline writes only inside the report directory.</li>
+  <li><b>Traceability:</b> every figure in the report links back to its source query, so numbers can be spot-checked.</li>
+  <li><b>Risk — source drift:</b> Shopify/analytics schema or API changes break a pull. Mitigation: fail-fast with a clear
+      error, and the manual process remains as a fully working fallback.</li>
+  <li><b>Risk — silent inaccuracy:</b> automated numbers diverge from manual ones. Mitigation: first 4 weeks run in
+      parallel with the manual report; go fully automated only after 4/4 matching weeks.</li>
+</ul>
+
+<h2>F — Implementation plan</h2>
+<table>
+  <tr><th>Day</th><th>Work</th></tr>
+  <tr><td>1</td><td>Wire up read-only data pulls: Shopify sell-through, andrews-tools engagement data; verify against last week's manual numbers.</td></tr>
+  <tr><td>2</td><td>Build the report template and assembly step (WoW sell-through, movers, engagement highlights, cross-flags).</td></tr>
+  <tr><td>2–3</td><td>Schedule the Friday-morning routine, draft-only output, fail-fast alerts; start the 4-week parallel run.</td></tr>
+</table>
+
+<h2>G — Success measures &amp; links</h2>
+<ul>
+  <li>Report draft ready by 9:00 Friday with ≤15 min human touch (vs 1–2 hrs today), measured over the first 8 weeks.</li>
+  <li>4/4 parallel-run weeks with automated numbers matching the manual report.</li>
+  <li>Time log before/after to confirm the ~62 hrs/yr saving.</li>
+</ul>
+<p class="note">Artifacts in this repo under <code>proposal/</code>: <code>business-case.html</code> (this document) ·
+<code>exec-summary.html</code> · <code>workflow-systems-architecture.html</code> · <code>asana-ticket.md</code>.
+Gold-standard reference: outlook-mcp project home (Asana).</p>
+
+</body>
+</html>
