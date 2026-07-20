@@ -1,0 +1,792 @@
+<!--
+  ANDREWS WORKFLOW — SYSTEMS ARCHITECTURE  (v4.0, digital projects)
+  Campaign Performance Dashboard — generated from master-brief.md.
+  Trigger -> sources -> processing -> routing -> end users, with the C-D2 guardrail
+  and the biggest risk (F1) marked. View in a browser; interactive canvas, not a print doc.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Systems architecture — Campaign Performance Dashboard</title>
+<style>
+  /* ============================================
+     CORE THEME — do not change these values
+     ============================================ */
+  :root {
+    --bg: #1a1a2e;
+    --bg-surface: #16213e;
+    --bg-node: #0f3460;
+    --accent: #e94560;
+    --accent2: #533483;
+    --accent3: #0ea5e9;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-bright: #ffffff;
+    --border: #334155;
+    --connector: #475569;
+    --shadow: rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    z-index: 100;
+    gap: 16px;
+  }
+
+  .topbar h1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-bright);
+    letter-spacing: -0.3px;
+  }
+
+  .topbar .subtitle {
+    font-size: 12px;
+    color: var(--text-dim);
+    background: var(--bg-node);
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .topbar .status-pills {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+
+  .pill {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pill.green { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .pill.amber { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .pill.red   { background: rgba(233,69,96,0.15); color: var(--accent); border: 1px solid rgba(233,69,96,0.3); }
+  .pill.blue  { background: rgba(14,165,233,0.15); color: var(--accent3); border: 1px solid rgba(14,165,233,0.3); }
+
+  .canvas-container {
+    position: absolute;
+    top: 56px; left: 0; right: 0; bottom: 0;
+    overflow: auto;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(83, 52, 131, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.06) 0%, transparent 50%),
+      var(--bg);
+  }
+
+  .canvas {
+    position: relative;
+    width: 3000px;
+    height: 1500px;
+    background-image:
+      radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .connectors {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .connector-path {
+    fill: none;
+    stroke: var(--connector);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    opacity: 0.6;
+  }
+
+  .connector-path.active {
+    stroke: var(--accent3);
+    stroke-width: 2.5;
+    stroke-dasharray: none;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(14,165,233,0.4));
+  }
+
+  .connector-arrow {
+    fill: var(--connector);
+    opacity: 0.6;
+  }
+
+  .connector-arrow.active {
+    fill: var(--accent3);
+    opacity: 1;
+  }
+
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -20; }
+  }
+
+  .connector-path.flowing {
+    stroke-dasharray: 8 6;
+    animation: dash-flow 1.2s linear infinite;
+  }
+
+  .node {
+    position: absolute;
+    z-index: 10;
+    transition: transform 0.15s ease;
+  }
+
+  .node:hover { transform: translateY(-2px); }
+
+  .node-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 240px;
+    box-shadow: 0 4px 16px var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .node:hover .node-card {
+    border-color: var(--accent3);
+    box-shadow: 0 4px 24px rgba(14,165,233,0.15);
+  }
+
+  .node-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .node-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .node-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.3;
+  }
+
+  .node-type {
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .node-body {
+    padding: 10px 14px;
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .node-body .detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .node-body .detail-icon {
+    flex-shrink: 0;
+    width: 14px;
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  .node-footer {
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-dot.green { background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.4); }
+  .status-dot.amber { background: var(--amber); box-shadow: 0 0 6px rgba(245,158,11,0.4); }
+  .status-dot.red   { background: var(--accent); box-shadow: 0 0 6px rgba(233,69,96,0.4); }
+  .status-dot.blue  { background: var(--accent3); box-shadow: 0 0 6px rgba(14,165,233,0.4); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .status-dot.pulse { animation: pulse 2s ease-in-out infinite; }
+
+  .status-label {
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  .icon-trigger  { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+  .icon-agent    { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+  .icon-tool     { background: linear-gradient(135deg, #f59e0b, #f97316); }
+  .icon-data     { background: linear-gradient(135deg, #22c55e, #10b981); }
+  .icon-email    { background: linear-gradient(135deg, #e94560, #ec4899); }
+  .icon-human    { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+  .icon-gap      { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .icon-output   { background: linear-gradient(135deg, #6366f1, #818cf8); }
+  .icon-schedule { background: linear-gradient(135deg, #14b8a6, #2dd4bf); }
+
+  .phase-header {
+    position: absolute;
+    z-index: 3;
+    top: 70px;
+    height: 36px;
+    background: rgba(14, 165, 233, 0.06);
+    border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent3);
+    opacity: 0.5;
+  }
+
+  .lane-divider {
+    position: absolute;
+    z-index: 2;
+    border-left: 1px dashed var(--border);
+    opacity: 0.2;
+    top: 70px;
+    height: calc(100% - 70px);
+  }
+
+  .legend {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    z-index: 100;
+    font-size: 11px;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .legend h3 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: var(--text-dim);
+  }
+
+  .legend-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .tooltip {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    background: var(--bg-node);
+    border: 1px solid var(--accent3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    max-width: 320px;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+
+  .tooltip.visible { display: block; }
+
+  .tooltip h4 {
+    font-size: 13px;
+    color: var(--text-bright);
+    margin-bottom: 6px;
+  }
+
+  .tooltip .tt-tool {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--accent3);
+    background: rgba(14,165,233,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .annotation {
+    position: absolute;
+    z-index: 50;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 11px;
+    max-width: 240px;
+    line-height: 1.5;
+  }
+
+  .annotation strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .annotation.gap {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1.5px dashed var(--accent);
+    color: #fca5a5;
+  }
+  .annotation.gap strong { color: var(--accent); }
+
+  .annotation.info {
+    background: rgba(14, 165, 233, 0.08);
+    border: 1.5px dashed var(--accent3);
+    color: #7dd3fc;
+  }
+  .annotation.info strong { color: var(--accent3); }
+
+  .annotation.warn {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1.5px dashed var(--amber);
+    color: #fcd34d;
+  }
+  .annotation.warn strong { color: var(--amber); }
+
+  .icon-milestone { background: linear-gradient(135deg, #0ea5e9, #3b82f6); }
+  .icon-guard     { background: linear-gradient(135deg, #22c55e, #10b981); }
+  .icon-source    { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+  .icon-route     { background: linear-gradient(135deg, #6366f1, #818cf8); }
+  .icon-endstate  { background: linear-gradient(135deg, #14b8a6, #2dd4bf); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <h1>Campaign Performance Dashboard</h1>
+  <span class="subtitle">Systems Architecture &middot; Digital &middot; Paris</span>
+  <div class="status-pills">
+    <div class="pill green"><div class="status-dot green"></div> Guardrail defined</div>
+    <div class="pill blue"><div class="status-dot blue"></div> Role-gated viewers</div>
+    <div class="pill amber"><div class="status-dot amber"></div> Licence quote pending</div>
+  </div>
+</div>
+
+<!-- CANVAS -->
+<div class="canvas-container">
+  <div class="canvas" id="canvas">
+
+    <!-- BANDS -->
+    <div class="phase-header" style="left: 60px;   width: 380px;">TRIGGER</div>
+    <div class="phase-header" style="left: 460px;  width: 380px;">SOURCES &middot; DATA IN (READ-ONLY)</div>
+    <div class="phase-header" style="left: 860px;  width: 380px;">PROCESSING</div>
+    <div class="phase-header" style="left: 1260px; width: 380px;">ROUTING</div>
+    <div class="phase-header" style="left: 1660px; width: 380px;">END USERS &middot; OUTPUT</div>
+
+    <!-- LANE DIVIDERS -->
+    <div class="lane-divider" style="left: 450px;"></div>
+    <div class="lane-divider" style="left: 850px;"></div>
+    <div class="lane-divider" style="left: 1250px;"></div>
+    <div class="lane-divider" style="left: 1650px;"></div>
+
+    <!-- SVG CONNECTOR LAYER -->
+    <svg class="connectors" id="connectors"></svg>
+
+    <!-- TRIGGER -->
+    <div class="node" id="n-trigger" style="left: 120px; top: 440px;"
+         data-tooltip="Supermetrics scheduled refresh pulls all sources every morning; any viewer can also refresh on demand. No more waiting 14 days for post-promo numbers."
+         data-tool="Supermetrics scheduler">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-trigger">&#9200;</div>
+          <div><div class="node-title">Daily 07:00 refresh</div><div class="node-type">Entry point</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#9889;</span> Scheduled connector pull + on-demand refresh from the dashboard</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Defined</span></div>
+      </div>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="node" id="n-src-meta" style="left: 520px; top: 120px;"
+         data-tooltip="Campaign-level spend, impressions, clicks, purchases, conversion value. Read-only via Supermetrics connector.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
+          <div><div class="node-title">Meta Ads</div><div class="node-type">Read</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128214;</span> Retargeting, clearance &amp; giveaway campaigns — spend, purchases, ROAS</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Read access</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-src-google" style="left: 520px; top: 300px;"
+         data-tooltip="Google Ads campaign metrics + GA4 site behaviour. Conversion values split by goal type so purchase-only ROAS can be computed.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
+          <div><div class="node-title">Google Ads + GA4</div><div class="node-type">Read</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128214;</span> Search campaigns &amp; site analytics — conversions split by goal type</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Read access</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-src-klaviyo" style="left: 520px; top: 480px;"
+         data-tooltip="Newsletter campaign stats: sends, open rate, click rate, attributed revenue. Campaign level only — no subscriber-level data.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
+          <div><div class="node-title">Klaviyo</div><div class="node-type">Read</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128231;</span> Newsletter opens, clicks, revenue — campaign level, no subscriber PII</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Read access</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-src-shopify" style="left: 520px; top: 660px;"
+         data-tooltip="Sales summaries by day/door/online — the same data as the Andrews KPI Dashboard Shopify tabs used in post-mortems today. Aggregates only.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
+          <div><div class="node-title">Shopify sales</div><div class="node-type">Read</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128176;</span> Net revenue by day / door / online, AOV, new-vs-existing % — aggregates</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Read access</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-src-metricool" style="left: 520px; top: 840px;"
+         data-tooltip="Organic social: followers, impressions, interactions, top posts per channel. Already licensed — feeds the social pages Bailey's project covered.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
+          <div><div class="node-title">Metricool</div><div class="node-type">Read</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128241;</span> Organic social across IG / FB / LinkedIn / Pinterest / YouTube</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Read access</span></div>
+      </div>
+    </div>
+
+    <!-- PROCESSING -->
+    <div class="node" id="n-connect" style="left: 920px; top: 210px;"
+         data-tooltip="Managed connectors normalise each source and join campaigns via UTM / campaign naming convention. This is the piece the Supermetrics licence buys — no custom API code to maintain."
+         data-tool="Supermetrics → Looker Studio">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-agent">&#128257;</div>
+          <div><div class="node-title">Supermetrics connectors</div><div class="node-type">Normalise &amp; join</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#9881;&#65039;</span> Pull, normalise, join on campaign/UTM; daily refresh</div></div>
+        <div class="node-footer"><div class="status-dot amber"></div><span class="status-label">To build</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-dict" style="left: 920px; top: 450px;"
+         data-tooltip="The signed-off metric dictionary from Phase 1 — headline ROAS is purchase-only (the audit's 337x vs 270x lesson), every metric has one definition, every tile footnotes its source."
+         data-tool="Metric dictionary (Phase 1 deliverable)">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-tool">&#128218;</div>
+          <div><div class="node-title">Metric dictionary</div><div class="node-type">Calibration layer</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128200;</span> Purchase-only ROAS; one agreed definition per metric; source footnotes</div></div>
+        <div class="node-footer"><div class="status-dot amber"></div><span class="status-label">To build</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-guard" style="left: 920px; top: 700px;"
+         data-tooltip="The single rule that keeps it safe (= Section C-D2): aggregate metrics only — no customer-level PII (names, emails, addresses) ever leaves the source systems; all connectors read-only; viewer access gated to named Andrews accounts by role.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-guard">&#128737;&#65039;</div>
+          <div><div class="node-title">Aggregates only, read-only</div><div class="node-type">Safety rule (C-D2)</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128274;</span> No customer PII leaves source systems; no write access anywhere; role-gated viewers</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Enforced</span></div>
+      </div>
+    </div>
+
+    <!-- ROUTING -->
+    <div class="node" id="n-dash" style="left: 1320px; top: 280px;"
+         data-tooltip="The product: overview, per-channel, per-campaign and promo pages. Replaces hand-built monthly reports; refreshed daily."
+         data-tool="Looker Studio (free)">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-route">&#128202;</div>
+          <div><div class="node-title">Looker Studio dashboard</div><div class="node-type">Write — dashboard datasets</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128221;</span> Overview · per-channel · per-campaign · promo view</div></div>
+        <div class="node-footer"><div class="status-dot amber"></div><span class="status-label">To build</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-promo" style="left: 1320px; top: 560px;"
+         data-tooltip="A filtered promo-period view exported into the [HO] post-mortem template — the data sections arrive pre-filled; humans add the commentary and feedback.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-route">&#128190;</div>
+          <div><div class="node-title">Promo / post-mortem view</div><div class="node-type">Write — pre-filled template</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128203;</span> Newsletter, paid, social &amp; sales sections of the [HO] template pre-filled</div></div>
+        <div class="node-footer"><div class="status-dot amber"></div><span class="status-label">To build</span></div>
+      </div>
+    </div>
+
+    <!-- END USERS -->
+    <div class="node" id="n-marketing" style="left: 1720px; top: 140px;"
+         data-tooltip="Nadine, Eknoor, Bailey, Sarah + Ecomm/Buying — daily working views, per-campaign drilldowns, weekly checks.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-output">&#128100;</div>
+          <div><div class="node-title">Marketing &amp; Ecomm</div><div class="node-type">Role-gated</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128065;&#65039;</span> Daily working views &amp; campaign drilldowns</div></div>
+        <div class="node-footer"><div class="status-dot blue"></div><span class="status-label">By role</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-leaders" style="left: 1720px; top: 380px;"
+         data-tooltip="Anne, Darren + leads — the monthly overview page with agreed purchase-only ROAS. Same numbers as the working views, always.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-output">&#128100;</div>
+          <div><div class="node-title">Leadership view</div><div class="node-type">Role-gated</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128065;&#65039;</span> Monthly overview — one agreed ROAS definition, no re-pulls</div></div>
+        <div class="node-footer"><div class="status-dot blue"></div><span class="status-label">By role</span></div>
+      </div>
+    </div>
+
+    <div class="node" id="n-review" style="left: 1720px; top: 620px;"
+         data-tooltip="Humans stay in the loop: Marketing/Ecomm/Buying/Stores add commentary, feedback and decisions to the pre-filled post-mortem — the judgement layer the dashboard doesn't automate.">
+      <div class="node-card">
+        <div class="node-header"><div class="node-icon icon-human">&#128100;</div>
+          <div><div class="node-title">Post-mortem commentary</div><div class="node-type">Checkpoint</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#9989;</span> Teams add insight &amp; feedback on pre-filled data — human judgement retained</div></div>
+        <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Gate</span></div>
+      </div>
+    </div>
+
+    <!-- ANNOTATIONS -->
+    <div class="annotation info" style="left: 900px; top: 950px;">
+      <strong>&#128737;&#65039; GUARDRAIL = C-D2</strong>
+      Aggregate metrics only — no customer-level PII ever leaves the source systems; all connectors read-only; viewers role-gated. Customer-data touch → Privacy (PIPEDA / Law 25) review in the sign-off chain.
+    </div>
+    <div class="annotation warn" style="left: 1300px; top: 950px;">
+      <strong>&#9888;&#65039; BIGGEST RISK (F1)</strong>
+      A trusted-but-wrong dashboard: connector defaults (all-goals conversion values) overstate ROAS ~25% vs real purchases. Mitigation: metric dictionary before build + 4-week parallel run vs manual reports; &gt;5% unexplained divergence → rollback to manual.
+    </div>
+    <div class="annotation gap" style="left: 550px; top: 1050px;">
+      <strong>&#10067; OPEN DECISIONS (Phase 1)</strong>
+      Supermetrics licence tier &amp; quote (scales with connector count) · the team-level ROAS-definition call flagged in the Jan–Apr audit · campaign/UTM naming convention to make the joins reliable.
+    </div>
+
+  </div>
+</div>
+
+<!-- TOOLTIP — do not modify -->
+<div class="tooltip" id="tooltip"></div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <h3>Node Types</h3>
+  <div class="legend-item"><div class="legend-swatch icon-trigger">&#9200;</div> Trigger</div>
+  <div class="legend-item"><div class="legend-swatch icon-source">&#128451;</div> Source / data in</div>
+  <div class="legend-item"><div class="legend-swatch icon-agent">&#128257;</div> Processing / logic</div>
+  <div class="legend-item"><div class="legend-swatch icon-guard">&#128737;</div> Safety guardrail (C-D2)</div>
+  <div class="legend-item"><div class="legend-swatch icon-route">&#128202;</div> Routing / write</div>
+  <div class="legend-item"><div class="legend-swatch icon-human">&#128100;</div> End user / review</div>
+  <h3 style="margin-top: 12px;">Status</h3>
+  <div class="legend-item"><div class="status-dot green" style="margin-right: 4px;"></div> Defined</div>
+  <div class="legend-item"><div class="status-dot amber" style="margin-right: 4px;"></div> To build</div>
+  <div class="legend-item"><div class="status-dot blue" style="margin-right: 4px;"></div> By role</div>
+</div>
+
+<script>
+// ============================================
+// CONNECTOR DEFINITIONS
+// ============================================
+const connections = [
+  { from: 'n-trigger', to: 'n-connect' },
+  { from: 'n-src-meta', to: 'n-connect' },
+  { from: 'n-src-google', to: 'n-connect' },
+  { from: 'n-src-klaviyo', to: 'n-connect' },
+  { from: 'n-src-shopify', to: 'n-connect' },
+  { from: 'n-src-metricool', to: 'n-connect', secondary: true },
+  { from: 'n-connect', to: 'n-dict' },
+  { from: 'n-connect', to: 'n-guard', secondary: true },
+  { from: 'n-dict', to: 'n-dash' },
+  { from: 'n-dash', to: 'n-marketing' },
+  { from: 'n-dash', to: 'n-leaders' },
+  { from: 'n-dash', to: 'n-promo', secondary: true },
+  { from: 'n-promo', to: 'n-review' },
+];
+
+// ============================================
+// CONNECTOR DRAWING ENGINE — do not modify
+// ============================================
+function getNodeRect(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const card = el.querySelector('.node-card');
+  const w = card ? card.offsetWidth : 240;
+  const h = card ? card.offsetHeight : 180;
+  return {
+    x: el.offsetLeft + w / 2,
+    y: el.offsetTop + h / 2,
+    w, h,
+    left: el.offsetLeft,
+    right: el.offsetLeft + w,
+    top: el.offsetTop,
+    bottom: el.offsetTop + h,
+  };
+}
+
+function getEdgePoints(from, to) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  let fx, fy, tx, ty;
+  if (Math.abs(dx) * 0.7 > Math.abs(dy)) {
+    if (dx > 0) { fx = from.right; fy = from.y; tx = to.left; ty = to.y; }
+    else { fx = from.left; fy = from.y; tx = to.right; ty = to.y; }
+  } else {
+    if (dy > 0) { fx = from.x; fy = from.bottom; tx = to.x; ty = to.top; }
+    else { fx = from.x; fy = from.top; tx = to.x; ty = to.bottom; }
+  }
+  return { fx, fy, tx, ty };
+}
+
+function drawConnectors() {
+  const svg = document.getElementById('connectors');
+  svg.innerHTML = '';
+
+  for (const conn of connections) {
+    const fromR = getNodeRect(conn.from);
+    const toR = getNodeRect(conn.to);
+    if (!fromR || !toR) continue;
+
+    const { fx, fy, tx, ty } = getEdgePoints(fromR, toR);
+    const dx = tx - fx;
+    const dy = ty - fy;
+
+    let cx1, cy1, cx2, cy2;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      cx1 = fx + dx * 0.4; cy1 = fy;
+      cx2 = fx + dx * 0.6; cy2 = ty;
+    } else {
+      cx1 = fx; cy1 = fy + dy * 0.4;
+      cx2 = tx; cy2 = fy + dy * 0.6;
+    }
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M ${fx} ${fy} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${tx} ${ty}`);
+    path.classList.add('connector-path');
+
+    if (conn.secondary) {
+      path.style.strokeDasharray = '4 6';
+      path.style.opacity = '0.3';
+    } else {
+      path.classList.add('active', 'flowing');
+    }
+
+    if (conn.feedback) {
+      path.style.strokeDasharray = '4 8';
+    }
+
+    svg.appendChild(path);
+
+    const angle = Math.atan2(ty - cy2, tx - cx2);
+    const s = 8;
+    const ax1 = tx - s * Math.cos(angle - 0.4);
+    const ay1 = ty - s * Math.sin(angle - 0.4);
+    const ax2 = tx - s * Math.cos(angle + 0.4);
+    const ay2 = ty - s * Math.sin(angle + 0.4);
+
+    const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    arrow.setAttribute('points', `${tx},${ty} ${ax1},${ay1} ${ax2},${ay2}`);
+    arrow.classList.add('connector-arrow');
+    if (!conn.secondary) arrow.classList.add('active');
+    svg.appendChild(arrow);
+  }
+}
+
+// ============================================
+// TOOLTIP ENGINE — do not modify
+// ============================================
+const tooltip = document.getElementById('tooltip');
+
+document.querySelectorAll('.node').forEach(node => {
+  node.addEventListener('mouseenter', () => {
+    const tt = node.dataset.tooltip;
+    if (!tt) return;
+    const tool = node.dataset.tool || '';
+    tooltip.innerHTML = `
+      <h4>${node.querySelector('.node-title')?.textContent || ''}</h4>
+      <div>${tt}</div>
+      ${tool ? `<div class="tt-tool">${tool}</div>` : ''}
+    `;
+    tooltip.classList.add('visible');
+  });
+
+  node.addEventListener('mousemove', (e) => {
+    const pad = 16;
+    let x = e.clientX + pad;
+    let y = e.clientY + pad;
+    const rect = tooltip.getBoundingClientRect();
+    if (x + rect.width > window.innerWidth) x = e.clientX - rect.width - pad;
+    if (y + rect.height > window.innerHeight) y = e.clientY - rect.height - pad;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+  });
+
+  node.addEventListener('mouseleave', () => {
+    tooltip.classList.remove('visible');
+  });
+});
+
+// ============================================
+// INIT
+// ============================================
+window.addEventListener('load', () => {
+  drawConnectors();
+  document.querySelector('.canvas-container').scrollTo(40, 20);
+});
+window.addEventListener('resize', drawConnectors);
+</script>
+</body>
+</html>
