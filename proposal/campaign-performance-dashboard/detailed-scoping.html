@@ -3,8 +3,8 @@
   ANDREWS DETAILED SCOPING DOC — Campaign Performance Dashboard, v4.0
   Generated from master-brief.md — do not hand-maintain. Field markers (<!-- FIELD:* -->)
   scope each edit; tick an option with class="on". Vendor add-on removed (A4 = Digital;
-  the Supermetrics licence is covered under D2/E3 and the Privacy row of the sign-off chain).
-  Print to PDF for a leadership copy.
+  no vendors involved — in-house build on already-licensed platforms; Privacy review sits
+  in the sign-off chain). Print to PDF for a leadership copy.
 -->
 <html lang="en">
 <head>
@@ -66,7 +66,7 @@
       <div class="answer">Campaign Performance Dashboard — unified marketing KPI reporting</div></div>
     <!-- FIELD:A2 -->
     <div class="field"><span class="qid">A2</span><span class="q">Who's proposing it?</span> <span class="limit">≤ 60</span>
-      <div class="answer">Joe Mason, Assoc. Production Manager · delivery lead: Nadine Shebl (Marketing)</div></div>
+      <div class="answer">Joe Mason, Assoc. Production Manager (build lead) · metrics owner: Eknoor Thind</div></div>
     <!-- FIELD:A3 -->
     <div class="field"><span class="qid">A3</span><span class="q">Which team?</span>
       <ul class="opts"><li class="opt on">Marketing</li><li class="opt">Buying</li><li class="opt">eCom</li><li class="opt">Warehouse</li><li class="opt">Retail Ops</li><li class="opt">IT</li><li class="opt">HR</li><li class="opt">Finance</li><li class="opt">Stores</li><li class="opt">Leadership</li></ul></div>
@@ -75,7 +75,7 @@
       <ul class="opts col"><li class="opt radio">Physical / operational change</li><li class="opt radio">Process / workflow change</li><li class="opt radio on">Digital tool or application</li><li class="opt radio">Vendor / supplier rollout</li><li class="opt radio">Programme</li><li class="opt radio">Quick fix</li></ul></div>
     <!-- FIELD:A5 -->
     <div class="field"><span class="qid">A5</span><span class="q">Business area (RACI cluster)</span>
-      <div class="answer">Marketing / Analytics — overlap cluster: <b>Customer Data</b>. R: Nadine Shebl, Eknoor Thind · A: Sarah Magwood · C: Bailey Grant, Joe Mason, IT (Mark &amp; Vinny), Privacy · I: Anne (VP), Darren, Ecomm &amp; Buying leads.</div></div>
+      <div class="answer">Marketing / Analytics — overlap cluster: <b>Customer Data</b>. R: Joe Mason (build), Eknoor Thind (metrics) · A: Sarah Magwood · C: IT (Mark &amp; Vinny), Privacy, Ecomm &amp; Buying leads · I: Anne (VP), Darren.</div></div>
     <!-- FIELD:A6 -->
     <div class="field"><span class="qid">A6</span><span class="q">Target go-live</span> <span class="limit">DD Month YYYY</span>
       <div class="answer">30 September 2026 (parallel-run through mid-October; decision needed by 14 August 2026)</div></div>
@@ -100,18 +100,18 @@
     <!-- FIELD:B3 -->
     <div class="field"><span class="qid">B3</span><span class="q">If we do nothing, how bad?</span>
       <ul class="opts"><li class="opt radio">Low</li><li class="opt radio">Medium</li><li class="opt radio on">High</li></ul>
-      <div class="answer" style="margin-top:8px">Decisions on paid spend returning 47–75× ROAS ride on numbers that need hand-calibration every time: the Jan–Apr 2026 audit found reported Google ROAS of 337× vs ~270× real purchase-only — a ~25% overstatement — and channel drift (posting collapse −71%, dormant LinkedIn/Pinterest) went unnoticed for months until a multi-day audit surfaced it.</div></div>
+      <div class="answer" style="margin-top:8px">Decisions on paid spend returning 47–75× ROAS ride on numbers that need hand-calibration every time: the Jan–Apr 2026 audit found reported Google ROAS of 337× vs ~270× real purchase-only — a ~25% overstatement — and channel drift (posting collapse −71%, dormant LinkedIn/Pinterest) went unnoticed for months until a multi-day audit surfaced it. Recent departures leave the manual process resting on fewer people.</div></div>
   </section>
 
   <section><div class="sec-head"><div class="badge">C</div><h2>The solution</h2></div>
     <!-- FIELD:C1 -->
     <div class="field"><span class="qid">C1</span><span class="q">What will exist when this is done?</span> <span class="limit">≤ 300</span>
       <div class="guidance">The outcome, not the build process.</div>
-      <div class="answer">One live Looker Studio dashboard showing campaign→revenue performance across social, paid, email and Shopify — same numbers for everyone, refreshed daily, under one agreed purchase-only ROAS definition. Monthly reports and promo post-mortems start from filled-in data, not blank templates.</div></div>
+      <div class="answer">One live campaign dashboard — social, paid, email and Shopify sales side by side, refreshed daily by an in-house Claude pipeline, under one agreed purchase-only ROAS definition. Monthly reports and promo post-mortems start from filled-in data, not blank templates.</div></div>
     <!-- FIELD:C2 -->
     <div class="field"><span class="qid">C2</span><span class="q">What will it use?</span>
-      <ul class="opts col"><li class="opt on">Existing software — Looker Studio (free), Metricool, Shopify, GA4</li><li class="opt on">New SaaS subscription — Supermetrics connectors</li><li class="opt">Custom build</li><li class="opt">AI / Claude / OpenAI</li><li class="opt">Physical materials / equipment</li><li class="opt">External vendor / supplier</li><li class="opt">Existing team time only</li></ul>
-      <div class="guidance" style="margin-top:8px">Options considered — <b>A (chosen)</b>: Looker Studio + Supermetrics + Metricool (managed connectors, low build, daily refresh, absorbs Bailey's social reporting project; trade-off: licence cost). <b>B</b>: custom Claude/n8n → Sheets pipeline (no licence, but fragile against API drift and high upkeep). <b>C</b>: status quo (cost of doing nothing: High, see B3).</div></div>
+      <ul class="opts col"><li class="opt on">Existing software — andrews-tools MCP, platform APIs already licensed (Meta, Google/GA4, Klaviyo, Shopify)</li><li class="opt">New SaaS subscription</li><li class="opt on">Custom build — static HTML dashboard, this repo</li><li class="opt on">AI / Claude / OpenAI — Claude Code scheduled routine</li><li class="opt">Physical materials / equipment</li><li class="opt">External vendor / supplier</li><li class="opt on">Existing team time only — no new licences, no new vendors</li></ul>
+      <div class="guidance" style="margin-top:8px">Options considered — <b>A (chosen)</b>: in-house Claude Code pipeline → static HTML dashboard (extends the proven friday-reports pattern; $0 cash; knowledge stays in-house; trade-off: ~24 hrs/yr upkeep against API drift, mitigated fail-fast). <b>B</b>: Looker Studio + Supermetrics + Metricool connectors — the Feb 2026 wishlist concept, dropped: its delivery owners have left Andrews, it adds ~$3,400/yr licence spend, and it creates connector lock-in. <b>C</b>: status quo (cost of doing nothing: High, see B3).</div></div>
     <!-- FIELD:C3 -->
     <div class="field"><span class="qid">C3</span><span class="q">Why isn't doing nothing the answer?</span> <span class="limit">≤ 200</span>
       <div class="answer">Reporting burns ~200 hrs/yr, post-mortem data lags promos by 14 days, and the audit just found a ~25% ROAS overstatement — decisions on 47–75× ROAS ad spend deserve live, agreed numbers.</div></div>
@@ -121,9 +121,9 @@
     <!-- FIELD:C-AI — kept: A4 = Digital -->
     <div class="field"><span class="qid" style="background:var(--amber)">C-AI</span><span class="q">Digital projects only</span>
       <table>
-        <tr><th style="width:22%">C-D1 Platform</th><td>Google Looker Studio + Supermetrics connectors + Metricool API. No generative AI in v1 (optional later: Claude-drafted insight commentary).</td></tr>
-        <tr><th>C-D2 Safety rule</th><td><b>Aggregate metrics only — no customer-level PII (names, emails, addresses) ever leaves the source systems; all connectors read-only; dashboard access gated to named Andrews accounts by role.</b></td></tr>
-        <tr><th>C-D3 Access</th><td>Read-only, campaign/summary level: Meta Ads, Google Ads, GA4, Klaviyo (campaign stats), Shopify (sales summaries), Metricool. No write access anywhere. Customer-data touch is why this proposal carries the Privacy (PIPEDA / Law 25) review in its sign-off chain.</td></tr>
+        <tr><th style="width:22%">C-D1 Platform</th><td>Claude Code scheduled routine (repo <code>production-management</code>) + the existing andrews-tools MCP server; output is a static HTML dashboard published to the Marketing SharePoint. No third-party BI platform.</td></tr>
+        <tr><th>C-D2 Safety rule</th><td><b>Aggregate metrics only — no customer-level PII (names, emails, addresses) ever leaves the source systems; all pulls read-only; the pipeline writes only to the dashboard directory; access gated to named Andrews accounts via SharePoint permissions.</b></td></tr>
+        <tr><th>C-D3 Access</th><td>Read-only, campaign/summary level: Meta Ads, Google Ads, GA4, Klaviyo (campaign stats), Shopify sales summaries and social/newsletter engagement via andrews-tools. No write access to any source system. Customer-data touch is why this proposal carries the Privacy (PIPEDA / Law 25) review in its sign-off chain.</td></tr>
       </table></div>
   </section>
 
@@ -131,50 +131,50 @@
     <p class="sec-intro">Mandatory. CAD, $40/hr Andrews standard. Time saved counts everyone's hours, not just the submitter's.</p>
     <!-- FIELD:D1 -->
     <div class="field"><span class="qid">D1</span><span class="q">One-time cost</span>
-      <div class="answer"><b>~$2,400 (~$0 cash)</b> — assumption: ~60 hrs build — Nadine ~32 (connectors + dashboard pages), Eknoor ~16 (metric dictionary + calibration), Bailey ~8 (migrating social reporting), IT ~4 (review).</div></div>
+      <div class="answer"><b>~$3,200 (~$0 cash)</b> — assumption: ~80 hrs build — Joe ~48 (data pulls, dashboard pages, scheduling), Eknoor ~20 (metric dictionary + calibration/validation), IT ~4 (API access + review), ~8 contingency.</div></div>
     <!-- FIELD:D2 -->
     <div class="field"><span class="qid">D2</span><span class="q">Ongoing cost / year</span>
-      <div class="answer"><b>~$3,900/yr</b> — assumption: Supermetrics licence ~$3,400/yr CAD (mid-tier; vendor quote to be confirmed — pricing scales with connector count, see E3) + ~12 hrs/yr upkeep ($480). Looker Studio is free; Metricool already licensed.</div></div>
+      <div class="answer"><b>~$960/yr</b> — assumption: ~24 hrs/yr upkeep at $40/hr (API/schema drift fixes, template tweaks). No licence costs — every platform touched is already paid for.</div></div>
     <!-- FIELD:D3 -->
     <div class="field"><span class="qid">D3</span><span class="q">Expected annual return</span>
-      <div class="answer"><b>~$8,600/yr</b> — time saved: <b>~140 hrs/yr × $40 = $5,600</b> (of ~200 hrs today: monthly reporting ~72, post-mortem data-filling across Marketing/Ecomm/Buying ~64, ad-hoc leadership pulls ~24, audit-scale deep-dives ~40; ~60 hrs of human commentary retained). Revenue upside counted conservatively: <b>$3,000/yr</b> — live ROAS visibility lets Marketing redeploy ~$250/mo of the ~$4K/mo paid budget from under- to over-performing campaigns weeks sooner; at even a small fraction of the observed 47–75× ROAS spread this exceeds $3,000. Uncounted upside: ending ROAS-definition disputes, catching channel drift early.</div></div>
+      <div class="answer"><b>~$8,600/yr</b> — time saved: <b>~140 hrs/yr × $40 = $5,600</b> (of ~200 hrs today: monthly reporting ~72, post-mortem data-filling across Marketing/Ecomm/Buying ~64, ad-hoc leadership pulls ~24, audit-scale deep-dives ~40; ~60 hrs of human commentary retained). Revenue upside counted conservatively: <b>$3,000/yr</b> — live ROAS visibility lets Marketing redeploy ~$250/mo of the ~$4K/mo paid budget from under- to over-performing campaigns weeks sooner; at even a small fraction of the observed 47–75× ROAS spread this exceeds $3,000. Uncounted upside: ending ROAS-definition disputes, catching channel drift early, and reusable data-pull primitives for other reports (as with friday-reports).</div></div>
     <div class="field"><span class="q">Payback &amp; 3-yr net</span>
-      <div class="answer">Payback: 2,400 ÷ (8,600 − 3,900) × 12 ≈ <b>6 months</b> · 3-yr net: (8,600 − 3,900) × 3 − 2,400 = <b>~$11,700</b></div></div>
+      <div class="answer">Payback: 3,200 ÷ (8,600 − 960) × 12 ≈ <b>5 months</b> · 3-yr net: (8,600 − 960) × 3 − 3,200 = <b>~$19,720</b></div></div>
   </section>
 
   <section><div class="sec-head"><div class="badge">E</div><h2>How we'll do it</h2></div>
     <!-- FIELD:E1 -->
     <div class="field"><span class="qid">E1</span><span class="q">Implementation phases (≤4)</span>
       <table><tr><th>Phase</th><th>Target end</th><th>Key deliverable that proves it's done</th></tr>
-      <tr><td>1 · Approve &amp; define</td><td>28 Aug 2026</td><td>Supermetrics quote confirmed; IT + Privacy review passed; <b>signed-off metric dictionary incl. the purchase-only ROAS definition</b> (the open team decision flagged in the audit)</td></tr>
-      <tr><td>2 · Build</td><td>18 Sep 2026</td><td>Connectors wired (Meta, Google Ads, GA4, Klaviyo, Shopify, Metricool); dashboard live to Marketing pilot group — overview, per-channel, per-campaign, promo view</td></tr>
-      <tr><td>3 · Calibrate &amp; parallel-run</td><td>16 Oct 2026</td><td>4/4 weeks of dashboard numbers matching manual reports, incl. one promo; Bailey's social reporting migrated</td></tr>
-      <tr><td>4 · Roll out</td><td>30 Oct 2026</td><td>Role-based access for Ecomm/Buying/leadership; SOP published; first post-mortem produced from the dashboard</td></tr></table></div>
+      <tr><td>1 · Approve &amp; define</td><td>28 Aug 2026</td><td>IT + Privacy review passed; read-only API access confirmed (Meta, Google/GA4, Klaviyo); <b>signed-off metric dictionary incl. the purchase-only ROAS definition</b> (the open team decision flagged in the audit)</td></tr>
+      <tr><td>2 · Build</td><td>18 Sep 2026</td><td>Read-only pulls wired via the Claude routine + andrews-tools; dashboard live to Marketing pilot group — overview, per-channel, per-campaign, promo view</td></tr>
+      <tr><td>3 · Calibrate &amp; parallel-run</td><td>16 Oct 2026</td><td>4/4 weeks of dashboard numbers matching manual reports, incl. one promo; fail-fast alerting tested</td></tr>
+      <tr><td>4 · Roll out</td><td>30 Oct 2026</td><td>SharePoint access for Ecomm/Buying/leadership; SOP published; first post-mortem produced from the dashboard</td></tr></table></div>
     <!-- FIELD:E2 -->
     <div class="field"><span class="qid">E2</span><span class="q">People &amp; hours/week</span> <span class="limit">≤ 150</span>
-      <div class="answer">Nadine ~8 hrs/wk (build weeks) · Eknoor ~4 · Bailey ~2 · Joe ~1 · IT ~4 hrs total.</div></div>
+      <div class="answer">Joe ~6 hrs/wk (build weeks) · Eknoor ~3 · IT ~4 hrs total.</div></div>
     <!-- FIELD:E3 -->
     <div class="field"><span class="qid">E3</span><span class="q">Pre-requisites — what must be true to start?</span> <span class="limit">≤ 150</span>
-      <div class="answer">Supermetrics quote (tier by connector count) · Privacy review (customer data → PIPEDA / Law 25) · admin access to ad accounts, Klaviyo, GA4 · ROAS-definition decision on the Phase-1 agenda.</div></div>
+      <div class="answer">Privacy review (customer data → PIPEDA / Law 25) · read-only API credentials for Meta, Google Ads/GA4, Klaviyo · ROAS-definition decision on the Phase-1 agenda · agreed campaign/UTM naming convention.</div></div>
   </section>
 
   <section><div class="sec-head"><div class="badge">F</div><h2>Risk &amp; the ask</h2></div>
     <!-- FIELD:F1 -->
     <div class="field"><span class="qid">F1</span><span class="q">The single biggest risk</span> <span class="limit">≤ 200</span>
-      <div class="answer">The dashboard confidently shows wrong numbers — connector defaults (all-goals conversion values) overstate ROAS ~25% vs real purchases, and a trusted-but-wrong dashboard is worse than manual reports.</div></div>
+      <div class="answer">The dashboard confidently shows wrong numbers — ad-platform defaults (all-goals conversion values) overstate ROAS ~25% vs real purchases, and silent API/schema drift could break a pull without anyone noticing.</div></div>
     <!-- FIELD:F2 -->
     <div class="field"><span class="qid">F2</span><span class="q">Mitigation / rollback trigger</span> <span class="limit">≤ 150</span>
-      <div class="answer">Metric dictionary agreed before build; 4-week parallel run vs manual reports; every tile footnoted with source + definition. Rollback trigger: any week diverging &gt;5% unexplained → revert to manual reporting (fully intact).</div></div>
+      <div class="answer">Metric dictionary agreed before build; 4-week parallel run vs manual reports; source footnotes on every tile; fail-fast — a broken pull halts the refresh with a clear error, never publishing stale numbers. Rollback: &gt;5% unexplained divergence → manual reporting (fully intact).</div></div>
     <!-- FIELD:F3 -->
     <div class="field"><span class="qid">F3</span><span class="q">Approver (named human) &amp; decision requested</span>
       <table><tr><th style="width:38%">Approver</th><th>Decision requested</th></tr>
-      <tr><td><b>Anne (VP)</b> — sign-off chain: Anne → IT (Mark &amp; Vinny) → Privacy</td><td>Approve <b>~$2,400 one-time build (~$0 cash) + ~$3,400/yr Supermetrics licence</b>, and green-light the IT + Privacy review to start Phase 1. Decision needed by <b>14 August 2026</b>.</td></tr></table></div>
+      <tr><td><b>Anne (VP)</b> — sign-off chain: Anne → IT (Mark &amp; Vinny) → Privacy</td><td>Approve <b>~80 hrs of build time (~$3,200, $0 cash — no new licences)</b>, and green-light the IT + Privacy review to start Phase 1. Decision needed by <b>14 August 2026</b>.</td></tr></table></div>
   </section>
 
   <section><div class="sec-head"><div class="badge">G</div><h2>How we'll know it worked</h2></div>
     <!-- FIELD:G1 -->
     <div class="field"><span class="qid">G.1</span><span class="q">Ship gate (+30 days)</span>
-      <ul class="opts col"><li class="opt on">Live and operating — refreshing daily</li><li class="opt on">Owner trained &amp; accountable — Nadine</li><li class="opt on">SOP published &amp; linked</li><li class="opt on">Users notified &amp; have access — Marketing, Ecomm, Buying, leadership (by role)</li><li class="opt on">Rollback / fallback tested — manual reporting path intact</li></ul></div>
+      <ul class="opts col"><li class="opt on">Live and operating — refreshing daily</li><li class="opt on">Owner trained &amp; accountable — Joe (build) + Eknoor (metrics)</li><li class="opt on">SOP published &amp; linked</li><li class="opt on">Users notified &amp; have access — Marketing, Ecomm, Buying, leadership (by role)</li><li class="opt on">Rollback / fallback tested — manual reporting path intact</li></ul></div>
     <!-- FIELD:G2 -->
     <div class="field"><span class="qid">G.2</span><span class="q">Value gate (+90 days)</span>
       <table><tr><th>Metric</th><th>Target</th></tr>

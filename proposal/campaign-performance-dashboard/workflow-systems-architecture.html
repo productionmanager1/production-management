@@ -429,7 +429,7 @@
   <div class="status-pills">
     <div class="pill green"><div class="status-dot green"></div> Guardrail defined</div>
     <div class="pill blue"><div class="status-dot blue"></div> Role-gated viewers</div>
-    <div class="pill amber"><div class="status-dot amber"></div> Licence quote pending</div>
+    <div class="pill green"><div class="status-dot green"></div> No new licences · $0 cash</div>
   </div>
 </div>
 
@@ -455,19 +455,19 @@
 
     <!-- TRIGGER -->
     <div class="node" id="n-trigger" style="left: 120px; top: 440px;"
-         data-tooltip="Supermetrics scheduled refresh pulls all sources every morning; any viewer can also refresh on demand. No more waiting 14 days for post-promo numbers."
-         data-tool="Supermetrics scheduler">
+         data-tooltip="A scheduled Claude Code routine (same pattern as friday-reports) pulls all sources every morning; a manual re-run is available on demand. No more waiting 14 days for post-promo numbers."
+         data-tool="Claude Code scheduled routine">
       <div class="node-card">
         <div class="node-header"><div class="node-icon icon-trigger">&#9200;</div>
           <div><div class="node-title">Daily 07:00 refresh</div><div class="node-type">Entry point</div></div></div>
-        <div class="node-body"><div class="detail"><span class="detail-icon">&#9889;</span> Scheduled connector pull + on-demand refresh from the dashboard</div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#9889;</span> Scheduled Claude routine + on-demand re-run</div></div>
         <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Defined</span></div>
       </div>
     </div>
 
     <!-- SOURCES -->
     <div class="node" id="n-src-meta" style="left: 520px; top: 120px;"
-         data-tooltip="Campaign-level spend, impressions, clicks, purchases, conversion value. Read-only via Supermetrics connector.">
+         data-tooltip="Campaign-level spend, impressions, clicks, purchases, conversion value. Read-only API pull.">
       <div class="node-card">
         <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
           <div><div class="node-title">Meta Ads</div><div class="node-type">Read</div></div></div>
@@ -497,7 +497,7 @@
     </div>
 
     <div class="node" id="n-src-shopify" style="left: 520px; top: 660px;"
-         data-tooltip="Sales summaries by day/door/online — the same data as the Andrews KPI Dashboard Shopify tabs used in post-mortems today. Aggregates only.">
+         data-tooltip="Sales summaries by day/door/online via the existing andrews-tools endpoints — the same data as the Andrews KPI Dashboard Shopify tabs used in post-mortems today. Aggregates only.">
       <div class="node-card">
         <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
           <div><div class="node-title">Shopify sales</div><div class="node-type">Read</div></div></div>
@@ -506,24 +506,24 @@
       </div>
     </div>
 
-    <div class="node" id="n-src-metricool" style="left: 520px; top: 840px;"
-         data-tooltip="Organic social: followers, impressions, interactions, top posts per channel. Already licensed — feeds the social pages Bailey's project covered.">
+    <div class="node" id="n-src-social" style="left: 520px; top: 840px;"
+         data-tooltip="Organic social & newsletter engagement via the existing andrews-tools MCP server (read-only) — the same source the friday-reports pipeline uses. No dependency on any one social-tool vendor.">
       <div class="node-card">
         <div class="node-header"><div class="node-icon icon-source">&#128451;</div>
-          <div><div class="node-title">Metricool</div><div class="node-type">Read</div></div></div>
-        <div class="node-body"><div class="detail"><span class="detail-icon">&#128241;</span> Organic social across IG / FB / LinkedIn / Pinterest / YouTube</div></div>
+          <div><div class="node-title">andrews-tools · social</div><div class="node-type">Read</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#128241;</span> Organic social &amp; newsletter engagement across IG / FB / LinkedIn / Pinterest / YouTube</div></div>
         <div class="node-footer"><div class="status-dot green"></div><span class="status-label">Read access</span></div>
       </div>
     </div>
 
     <!-- PROCESSING -->
     <div class="node" id="n-connect" style="left: 920px; top: 210px;"
-         data-tooltip="Managed connectors normalise each source and join campaigns via UTM / campaign naming convention. This is the piece the Supermetrics licence buys — no custom API code to maintain."
-         data-tool="Supermetrics → Looker Studio">
+         data-tooltip="The Claude routine pulls each source read-only, normalises the metrics, and joins campaigns via the UTM / campaign naming convention. Fail-fast: any broken pull halts the refresh with a clear error instead of publishing stale numbers."
+         data-tool="Claude Code · production-management repo">
       <div class="node-card">
-        <div class="node-header"><div class="node-icon icon-agent">&#128257;</div>
-          <div><div class="node-title">Supermetrics connectors</div><div class="node-type">Normalise &amp; join</div></div></div>
-        <div class="node-body"><div class="detail"><span class="detail-icon">&#9881;&#65039;</span> Pull, normalise, join on campaign/UTM; daily refresh</div></div>
+        <div class="node-header"><div class="node-icon icon-agent">&#129302;</div>
+          <div><div class="node-title">Claude data-pull routine</div><div class="node-type">Normalise &amp; join</div></div></div>
+        <div class="node-body"><div class="detail"><span class="detail-icon">&#9881;&#65039;</span> Read-only pulls, normalise, join on campaign/UTM; fail-fast on errors</div></div>
         <div class="node-footer"><div class="status-dot amber"></div><span class="status-label">To build</span></div>
       </div>
     </div>
@@ -551,11 +551,11 @@
 
     <!-- ROUTING -->
     <div class="node" id="n-dash" style="left: 1320px; top: 280px;"
-         data-tooltip="The product: overview, per-channel, per-campaign and promo pages. Replaces hand-built monthly reports; refreshed daily."
-         data-tool="Looker Studio (free)">
+         data-tooltip="The product: overview, per-channel, per-campaign and promo pages as a static HTML dashboard on the Marketing SharePoint. Replaces hand-built monthly reports; refreshed daily. The pipeline writes only here."
+         data-tool="Static HTML · Marketing SharePoint">
       <div class="node-card">
         <div class="node-header"><div class="node-icon icon-route">&#128202;</div>
-          <div><div class="node-title">Looker Studio dashboard</div><div class="node-type">Write — dashboard datasets</div></div></div>
+          <div><div class="node-title">Campaign dashboard (HTML)</div><div class="node-type">Write — dashboard directory only</div></div></div>
         <div class="node-body"><div class="detail"><span class="detail-icon">&#128221;</span> Overview · per-channel · per-campaign · promo view</div></div>
         <div class="node-footer"><div class="status-dot amber"></div><span class="status-label">To build</span></div>
       </div>
@@ -573,7 +573,7 @@
 
     <!-- END USERS -->
     <div class="node" id="n-marketing" style="left: 1720px; top: 140px;"
-         data-tooltip="Nadine, Eknoor, Bailey, Sarah + Ecomm/Buying — daily working views, per-campaign drilldowns, weekly checks.">
+         data-tooltip="Eknoor, Sarah, Joe + Ecomm/Buying — daily working views, per-campaign drilldowns, weekly checks.">
       <div class="node-card">
         <div class="node-header"><div class="node-icon icon-output">&#128100;</div>
           <div><div class="node-title">Marketing &amp; Ecomm</div><div class="node-type">Role-gated</div></div></div>
@@ -609,11 +609,11 @@
     </div>
     <div class="annotation warn" style="left: 1300px; top: 950px;">
       <strong>&#9888;&#65039; BIGGEST RISK (F1)</strong>
-      A trusted-but-wrong dashboard: connector defaults (all-goals conversion values) overstate ROAS ~25% vs real purchases. Mitigation: metric dictionary before build + 4-week parallel run vs manual reports; &gt;5% unexplained divergence → rollback to manual.
+      A trusted-but-wrong dashboard: ad-platform defaults (all-goals conversion values) overstate ROAS ~25% vs real purchases, and API drift can silently break pulls. Mitigation: metric dictionary before build + 4-week parallel run + fail-fast refreshes; &gt;5% unexplained divergence → rollback to manual.
     </div>
     <div class="annotation gap" style="left: 550px; top: 1050px;">
       <strong>&#10067; OPEN DECISIONS (Phase 1)</strong>
-      Supermetrics licence tier &amp; quote (scales with connector count) · the team-level ROAS-definition call flagged in the Jan–Apr audit · campaign/UTM naming convention to make the joins reliable.
+      Read-only API credentials for Meta / Google Ads / GA4 / Klaviyo (IT) · the team-level ROAS-definition call flagged in the Jan–Apr audit · campaign/UTM naming convention to make the joins reliable.
     </div>
 
   </div>
@@ -647,7 +647,7 @@ const connections = [
   { from: 'n-src-google', to: 'n-connect' },
   { from: 'n-src-klaviyo', to: 'n-connect' },
   { from: 'n-src-shopify', to: 'n-connect' },
-  { from: 'n-src-metricool', to: 'n-connect', secondary: true },
+  { from: 'n-src-social', to: 'n-connect', secondary: true },
   { from: 'n-connect', to: 'n-dict' },
   { from: 'n-connect', to: 'n-guard', secondary: true },
   { from: 'n-dict', to: 'n-dash' },

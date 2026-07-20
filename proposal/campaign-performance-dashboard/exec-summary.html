@@ -53,7 +53,7 @@
     <h1>Campaign Performance Dashboard</h1>
     <div class="sub">One live dashboard for all campaign→revenue data — replacing hand-built reports, blank post-mortem templates, and duelling ROAS definitions.</div>
     <div class="meta">
-      <span><b>Submitter:</b> Joe Mason (delivery lead: Nadine Shebl)</span><span><b>Team:</b> Marketing</span>
+      <span><b>Submitter:</b> Joe Mason (build lead; metrics: Eknoor Thind)</span><span><b>Team:</b> Marketing</span>
       <span><b>Go-live:</b> 30 Sep 2026</span><span><b>Type:</b> Digital tool</span>
       <span><b>Elevates:</b> Business</span>
     </div>
@@ -61,41 +61,41 @@
 
   <!-- FIELD:PITCH — A1 + B1 + C1 + D3, the 30-second version -->
   <div class="pitch">
-    We're proposing <b>a Looker Studio dashboard fed by Supermetrics &amp; Metricool connectors</b> to solve
+    We're proposing <b>an in-house, Claude-built campaign dashboard on tools Andrews already pays for</b> to solve
     <b>~200 hrs/yr of hand-built campaign reporting on numbers that shift by definition</b>,
-    delivering <b>~$8,600/yr in time saved and sharper ad-spend decisions</b> with payback in <b>~6 months</b>.
+    delivering <b>~$8,600/yr in time saved and sharper ad-spend decisions</b> with payback in <b>~5 months — no new licences, $0 cash</b>.
   </div>
 
   <div class="grid">
     <!-- FIELD:B1/B2 -->
     <div class="card"><h3>The problem</h3>
-      <p>Campaign data sits in five disconnected tools (Metricool, Meta, Google/GA4, Klaviyo, Shopify); every report and post-mortem is hand-built and post-promo data lags by 14 days. <b>Today: ~200 hrs/yr ≈ $8,000 of manual assembly.</b> The Jan–Apr audit found reported ROAS overstated ~25% (337× vs ~270× real) — decisions on 47–75× ROAS spend deserve live, agreed numbers.</p></div>
+      <p>Campaign data sits in five disconnected tools (Meta, Google/GA4, Klaviyo, Shopify, social stats); every report and post-mortem is hand-built and post-promo data lags by 14 days. <b>Today: ~200 hrs/yr ≈ $8,000 of manual assembly.</b> The Jan–Apr audit found reported ROAS overstated ~25% (337× vs ~270× real) — decisions on 47–75× ROAS spend deserve live, agreed numbers — and recent departures leave the manual process resting on fewer people.</p></div>
     <!-- FIELD:C1 -->
     <div class="card"><h3>The solution</h3>
-      <p>One live Looker Studio dashboard — social, paid, email and Shopify sales side by side, refreshed daily, under a single agreed purchase-only ROAS definition. Reports and post-mortems start from filled-in data. Absorbs Bailey's social reporting project. <b>Guardrail: aggregates only — no customer PII leaves source systems; all connectors read-only.</b></p></div>
+      <p>One live dashboard — social, paid, email and Shopify sales side by side, refreshed daily by an in-house Claude pipeline (the proven friday-reports pattern), under a single agreed purchase-only ROAS definition. Reports and post-mortems start from filled-in data. No new vendors — every platform touched is already licensed. <b>Guardrail: aggregates only — no customer PII leaves source systems; all pulls read-only.</b></p></div>
   </div>
 
   <!-- FIELD:D1/D2/D3 -->
   <div class="nums">
-    <div class="num"><div class="lbl">Investment</div><div class="val">$6,300</div><div class="note">$2,400 one-time (~$0 cash) + $3,900 yr-1 ongoing</div></div>
+    <div class="num"><div class="lbl">Investment</div><div class="val">$4,160</div><div class="note">$3,200 one-time ($0 cash) + $960 yr-1 ongoing</div></div>
     <div class="num win"><div class="lbl">Annual return</div><div class="val">$8,600</div><div class="note">~140 hrs/yr saved + conservative revenue upside</div></div>
-    <div class="num"><div class="lbl">Payback</div><div class="val">~6 mo</div><div class="note">2,400 ÷ (8,600 − 3,900) × 12</div></div>
-    <div class="num win"><div class="lbl">3-yr net</div><div class="val">$11,700</div><div class="note">(8,600 − 3,900) × 3 − 2,400</div></div>
+    <div class="num"><div class="lbl">Payback</div><div class="val">~5 mo</div><div class="note">3,200 ÷ (8,600 − 960) × 12</div></div>
+    <div class="num win"><div class="lbl">3-yr net</div><div class="val">$19,720</div><div class="note">(8,600 − 960) × 3 − 3,200</div></div>
   </div>
 
   <div class="grid">
     <!-- FIELD:E2 -->
     <div class="card"><h3>Who's involved</h3>
-      <p>Nadine Shebl (build, ~8 hrs/wk) · Eknoor Thind (metric definitions &amp; calibration, ~4) · Bailey Grant (social reporting migration, ~2) · Joe Mason (~1) · IT review: Mark &amp; Vinny (~4 hrs total) · Accountable: Sarah Magwood.</p></div>
+      <p>Joe Mason (build, ~6 hrs/wk — Claude Code) · Eknoor Thind (metric definitions &amp; calibration, ~3) · IT review: Mark &amp; Vinny (~4 hrs total) · Accountable: Sarah Magwood.</p></div>
     <!-- FIELD:F1 -->
     <div class="card"><h3>Biggest risk &amp; mitigation</h3>
-      <p>A trusted-but-wrong dashboard: connector defaults overstate ROAS ~25% vs real purchases — mitigated by an agreed metric dictionary before build, a 4-week parallel run vs manual reports, source footnotes on every tile, and a fully intact manual fallback.</p></div>
+      <p>A trusted-but-wrong dashboard: ad-platform defaults overstate ROAS ~25% vs real purchases, and API drift can silently break pulls — mitigated by an agreed metric dictionary before build, a 4-week parallel run vs manual reports, fail-fast refreshes (halt with an error, never publish stale numbers), and a fully intact manual fallback.</p></div>
   </div>
 
   <!-- FIELD:F3 -->
   <div class="ask">
     <h3>The ask</h3>
-    <div class="decision">Approve ~$2,400 one-time build (~$0 cash) + ~$3,400/yr Supermetrics licence, and green-light the IT + Privacy review (customer data → PIPEDA / Law 25) to start Phase 1.</div>
+    <div class="decision">Approve ~80 hrs of build time (~$3,200, $0 cash — no new licences), and green-light the IT + Privacy review (customer data → PIPEDA / Law 25) to start Phase 1.</div>
     <div class="who">Approver: <b>Anne (VP)</b> — sign-off chain Anne → IT → Privacy · decision needed by <b>14 August 2026</b></div>
   </div>
 
