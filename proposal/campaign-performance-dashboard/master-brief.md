@@ -10,7 +10,7 @@
 **Asana card title:** `[P] Digital — Campaign Performance Dashboard`
 **Decision routing:** `@Anne-decision-needed`
 **Status:** Ready for review (pending Joe's confirmation of estimates + approver walk-through)
-**Last updated:** 20 July 2026 (v2 — reconfigured: departed staff removed; in-house Claude-built pipeline replaces the Looker Studio + Supermetrics + Metricool concept)
+**Last updated:** 22 July 2026 (v3 — added Phase 2 future extension: editorial/collection content KPIs, not funded in this ask)
 
 Source references: AI Agents & Workflow Directory item "Marketing KPI Dashboard" (Asana task 1214049182232145); Andrews Social & Paid Media Audit Jan–Apr 2026 (Eknoor Thind); [HO] Post-Mortem — Mother's Day 2026; gold-standard build pattern: friday-reports / outlook-mcp.
 
@@ -77,6 +77,12 @@ Campaign performance data lives in: **Meta Ads Manager**, **Google Ads + GA4**, 
 | 4 · Roll out | 30 Oct 2026 | SharePoint access for Ecomm/Buying/leadership; SOP published; first post-mortem produced from the dashboard |
 - **E2 People & hours/week:** Joe ~6 hrs/wk (build weeks); Eknoor ~3; IT ~4 hrs total.
 - **E3 Pre-requisites:** Privacy review (customer data → PIPEDA / Law 25); read-only API credentials for Meta, Google Ads/GA4, Klaviyo; the ROAS-definition decision on the Phase-1 agenda; campaign/UTM naming convention agreed so joins are reliable.
+
+### Phase 2 — future extension (not part of this ask)
+Once the campaign dashboard (Phases 1–4) is live, the same pipeline could extend to **editorial content KPIs** — blog publishing cadence and collection performance — reusing the same read-only, aggregate-only pattern. Flagged here so Anne has visibility, but **not costed or requested in this proposal**; would come back as its own follow-on ask once Phase 1–4 is proven.
+- **What it would track:** blog publishing cadence / time-to-publish (Shopify article metadata: `published_at`, `created_at`, `author`, `tags`), content completeness at publish, collection composition and staleness, and — if GA4 is linked to the storefront — blog pageviews, time on page, and revenue attributed back to a blog post or collection via UTM.
+- **Tech-support ask (when this phase is greenlit):** confirm GA4 is linked to the Shopify storefront and blog CTAs are UTM-tagged; grant read-only `read_content` + `read_products` + `read_analytics` API scopes.
+- **Why it's separate:** keeps the current ask honest — the numbers in Section D fund the campaign dashboard only, not this extension. Revisit as a Day Trip or Grocery Run addendum once G2 (value gate) is met.
 
 ## F · Risk & the ask
 - **F1 Biggest risk:** The dashboard confidently shows wrong numbers — ad-platform defaults (all-goals conversion values) overstate ROAS ~25% vs real purchases, and silent API/schema drift could break a pull without anyone noticing.

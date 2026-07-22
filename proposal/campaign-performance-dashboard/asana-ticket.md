@@ -34,6 +34,7 @@ C-D2: aggregate metrics only — no customer-level PII ever leaves source system
 
 **Plan**
 P1 Approve & define (→28 Aug): IT + Privacy review, read-only API credentials, signed-off metric dictionary incl. the purchase-only ROAS decision · P2 Build (→18 Sep): Claude routine + dashboard pages to Marketing pilot · P3 Calibrate (→16 Oct): 4/4 matching parallel-run weeks incl. one promo · P4 Roll out (→30 Oct): SharePoint access, SOP, first dashboard-based post-mortem.
+**Future extension (not part of this ask):** Phase 2 could extend the same pipeline to editorial content KPIs — blog publishing cadence and collection performance, via Shopify `read_content`/`read_analytics` + a confirmed GA4 link. Would return as its own follow-on ask once this dashboard proves out (see Business Case, Section E).
 
 **Success (+90 days)**
 ≥12 hrs/mo saved · ≥80% of Marketing weekly active · custom KPI: post-promo reporting lag ≤3 days (from 14), 100% of leadership-reported ROAS on the agreed purchase-only definition.
